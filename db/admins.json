@@ -1,0 +1,25 @@
+[{
+  "_id": {
+    "$oid": "63885a1b8e7642a626abdade"
+  }
+},{
+  "_id": {
+    "$oid": "638875c29a7a8ce286ce6599"
+  },
+  "email": "admin@gmail.com",
+  "password": "$2a$10$O.2F0Ta0mh5AXZobSC0It.KJhOXSfvDnt82X6QVUF52WsA7hT7dwS",
+  "name": "admin",
+  "phoneNumber": "01777288228",
+  "role": "admin",
+  "createdAt": {
+    "$date": {
+      "$numberLong": "1669887426575"
+    }
+  },
+  "updatedAt": {
+    "$date": {
+      "$numberLong": "1669887426575"
+    }
+  },
+  "__v": 0
+}]

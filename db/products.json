@@ -1,0 +1,50 @@
+[{
+  "_id": {
+    "$oid": "6396f78585672147d1139e38"
+  },
+  "puui": "asdasdasd",
+  "code": "123123",
+  "name": "mishuk1",
+  "description": "description",
+  "category": {
+    "$oid": "6396f698e2b61ce4a9003754"
+  },
+  "items": [
+    {
+      "itemId": {
+        "$oid": "638afacae42de2491e0200fb"
+      },
+      "quantity": 1,
+      "_id": {
+        "$oid": "6396f78585672147d1139e39"
+      }
+    },
+    {
+      "itemId": {
+        "$oid": "638afbcee42de2491e0200ff"
+      },
+      "quantity": 2,
+      "_id": {
+        "$oid": "6396f78585672147d1139e3a"
+      }
+    }
+  ],
+  "productTags": [
+    "all",
+    "product"
+  ],
+  "price": 12345,
+  "featureImage": "image1",
+  "createdAt": {
+    "$date": {
+      "$numberLong": "1670838149017"
+    }
+  },
+  "updatedAt": {
+    "$date": {
+      "$numberLong": "1670838149017"
+    }
+  },
+  "slug": "mishuk1",
+  "__v": 0
+}]

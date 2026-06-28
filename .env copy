@@ -1,0 +1,24 @@
+# Local development environment
+# This file uses safe dummy secrets so `npm run dev` can start after MongoDB is running locally.
+# For production, replace all secrets and do not commit real credentials.
+
+PORT=4000
+DB_CONNECT=mongodb://127.0.0.1:27017/d2c_rest_api
+
+ADMIN_PASSWORD_SECRET=admin_secret_123456_change_me
+USER_PASSWORD_SECRET=user_secret_123456_change_me
+SELLER_PASSWORD_SECRET=seller_secret_123456_change_me
+JWT_EXPIRES_IN=7d
+
+CORS_ORIGIN=*
+OPENAI_API_KEY=
+NODE_ENV=development
+
+COMPANY_NAME=D2C Store
+COMPANY_EMAIL=support@example.com
+COMPANY_PHONE=
+COMPANY_ADDRESS=
+COMPANY_TAX_ID=
+SELLER_COMMISSION_RATE=0
+MAX_UPLOAD_SIZE=5242880
+ALLOWED_UPLOAD_MIME=image/jpeg,image/png,image/webp,application/pdf

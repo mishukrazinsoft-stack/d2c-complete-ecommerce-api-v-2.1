@@ -1,0 +1,136 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: d2c-api
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DB_CONNECT: mongodb://mongo:27017/d2c_rest_api
+      ADMIN_PASSWORD_SECRET: ${ADMIN_PASSWORD_SECRET:-change_me_admin_secret}
+      USER_PASSWORD_SECRET: ${USER_PASSWORD_SECRET:-change_me_user_secret}
+      SELLER_PASSWORD_SECRET: ${SELLER_PASSWORD_SECRET:-change_me_seller_secret}
+      CORS_ORIGIN: ${CORS_ORIGIN:-*}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      COMPANY_NAME: ${COMPANY_NAME:-D2C Store}
+      COMPANY_EMAIL: ${COMPANY_EMAIL:-support@example.com}
+      COMPANY_PHONE: ${COMPANY_PHONE:-}
+      COMPANY_ADDRESS: ${COMPANY_ADDRESS:-}
+      COMPANY_TAX_ID: ${COMPANY_TAX_ID:-}
+      SELLER_COMMISSION_RATE: ${SELLER_COMMISSION_RATE:-0}
+      MAX_UPLOAD_SIZE: ${MAX_UPLOAD_SIZE:-5242880}
+      ALLOWED_UPLOAD_MIME: ${ALLOWED_UPLOAD_MIME:-image/jpeg,image/png,image/webp,application/pdf}
+    volumes:
+      - uploads_data:/usr/src/app/uploads
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks:
+      - d2c-network
+
+  app-seed:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: d2c-app-seed
+    profiles:
+      - app-seed
+    environment:
+      NODE_ENV: development
+      PORT: 4000
+      DB_CONNECT: mongodb://mongo:27017/d2c_rest_api
+      ADMIN_PASSWORD_SECRET: ${ADMIN_PASSWORD_SECRET:-change_me_admin_secret}
+      USER_PASSWORD_SECRET: ${USER_PASSWORD_SECRET:-change_me_user_secret}
+      SELLER_PASSWORD_SECRET: ${SELLER_PASSWORD_SECRET:-change_me_seller_secret}
+      CORS_ORIGIN: ${CORS_ORIGIN:-*}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      COMPANY_NAME: ${COMPANY_NAME:-D2C Store}
+      COMPANY_EMAIL: ${COMPANY_EMAIL:-support@example.com}
+      COMPANY_PHONE: ${COMPANY_PHONE:-}
+      COMPANY_ADDRESS: ${COMPANY_ADDRESS:-}
+      COMPANY_TAX_ID: ${COMPANY_TAX_ID:-}
+      SELLER_COMMISSION_RATE: ${SELLER_COMMISSION_RATE:-0}
+      MAX_UPLOAD_SIZE: ${MAX_UPLOAD_SIZE:-5242880}
+      ALLOWED_UPLOAD_MIME: ${ALLOWED_UPLOAD_MIME:-image/jpeg,image/png,image/webp,application/pdf}
+    depends_on:
+      mongo:
+        condition: service_healthy
+    command: ["npm", "run", "seed:fresh"]
+    networks:
+      - d2c-network
+
+  mongo:
+    image: mongo:6.0
+    container_name: d2c-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks:
+      - d2c-network
+
+  mongo-express:
+    image: mongo-express:1.0.2
+    container_name: d2c-mongo-express
+    restart: unless-stopped
+    ports:
+      - "8081:8081"
+    environment:
+      ME_CONFIG_MONGODB_SERVER: mongo
+      ME_CONFIG_MONGODB_PORT: 27017
+      ME_CONFIG_MONGODB_ENABLE_ADMIN: "true"
+      ME_CONFIG_BASICAUTH_USERNAME: ${MONGO_EXPRESS_USER:-admin}
+      ME_CONFIG_BASICAUTH_PASSWORD: ${MONGO_EXPRESS_PASSWORD:-admin123}
+    volumes:
+      - uploads_data:/usr/src/app/uploads
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks:
+      - d2c-network
+
+  mongo-seed:
+    image: mongo:6.0
+    container_name: d2c-mongo-seed
+    profiles:
+      - seed
+    volumes:
+      - ./db:/seed:ro
+    depends_on:
+      mongo:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-c"]
+    command: |
+      set -e
+      echo "Seeding d2c_rest_api database..."
+      for file in /seed/*.json; do
+        collection=$$(basename "$$file" .json)
+        if [ -s "$$file" ]; then
+          echo "Importing $$collection from $$file"
+          mongoimport --host mongo --db d2c_rest_api --collection "$$collection" --file "$$file" --jsonArray --drop
+        else
+          echo "Skipping empty seed file: $$file"
+        fi
+      done
+      echo "MongoDB seed completed."
+    networks:
+      - d2c-network
+
+volumes:
+  mongo_data:
+  uploads_data:
+
+networks:
+  d2c-network:
+    driver: bridge

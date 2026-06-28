@@ -1,0 +1,366 @@
+[{
+  "_id": {
+    "$oid": "638afacae42de2491e0200fb"
+  },
+  "name": "mishuk2",
+  "description": "url2",
+  "status": true,
+  "attributes": {
+    "color": "red",
+    "size": "l",
+    "unit_of_mesurment": "each"
+  },
+  "created_at": {
+    "$date": {
+      "$numberLong": "1670052554246"
+    }
+  },
+  "createdAt": {
+    "$date": {
+      "$numberLong": "1670052554249"
+    }
+  },
+  "updatedAt": {
+    "$date": {
+      "$numberLong": "1670052554249"
+    }
+  },
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "638afbcee42de2491e0200ff"
+  },
+  "name": "mishuk1",
+  "description": "url2",
+  "status": true,
+  "attributes": {
+    "color": [
+      "red",
+      "green",
+      "yellow"
+    ],
+    "size": [
+      "xxxl",
+      "xxl",
+      "xl",
+      "x",
+      "m",
+      "l",
+      "s"
+    ],
+    "unit_of_mesurment": "each"
+  },
+  "created_at": {
+    "$date": {
+      "$numberLong": "1670052814681"
+    }
+  },
+  "createdAt": {
+    "$date": {
+      "$numberLong": "1670052814681"
+    }
+  },
+  "updatedAt": {
+    "$date": {
+      "$numberLong": "1670052814681"
+    }
+  },
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "6396ed2436c1517d8e7092c7"
+  },
+  "name": "item2",
+  "description": "url2",
+  "status": true,
+  "attributes": {
+    "color": [
+      "red",
+      "green",
+      "yellow"
+    ],
+    "size": [
+      "x",
+      "s",
+      "m"
+    ],
+    "unit_of_mesurment": "each"
+  },
+  "created_at": {
+    "$date": {
+      "$numberLong": "1670835492445"
+    }
+  },
+  "createdAt": {
+    "$date": {
+      "$numberLong": "1670835492445"
+    }
+  },
+  "updatedAt": {
+    "$date": {
+      "$numberLong": "1670835492445"
+    }
+  },
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "639811a0400a071de8552551"
+  },
+  "name": "item3",
+  "description": "url2",
+  "status": true,
+  "attributes": {
+    "color": [
+      "red",
+      "green",
+      "yellow"
+    ],
+    "size": [
+      "x",
+      "s",
+      "m"
+    ]
+  },
+  "created_at": {
+    "$date": {
+      "$numberLong": "1670910368031"
+    }
+  },
+  "createdAt": {
+    "$date": {
+      "$numberLong": "1670910368034"
+    }
+  },
+  "updatedAt": {
+    "$date": {
+      "$numberLong": "1670910368034"
+    }
+  },
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "63981e57099b4429801e873e"
+  },
+  "name": "item5",
+  "description": "url2",
+  "status": true,
+  "attributes": {
+    "color": [
+      "red",
+      "green",
+      "yellow"
+    ]
+  },
+  "created_at": {
+    "$date": {
+      "$numberLong": "1670913623889"
+    }
+  },
+  "createdAt": {
+    "$date": {
+      "$numberLong": "1670913623890"
+    }
+  },
+  "updatedAt": {
+    "$date": {
+      "$numberLong": "1670913623890"
+    }
+  },
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "63981fe741d53a04ce5aa946"
+  },
+  "name": "item7",
+  "description": "url2",
+  "status": true,
+  "attributes": {
+    "color": [
+      "red",
+      "green",
+      "yellow"
+    ],
+    "size": [
+      "x",
+      "l",
+      "m"
+    ],
+    "qua": [
+      "exp",
+      "loc"
+    ]
+  },
+  "created_at": {
+    "$date": {
+      "$numberLong": "1670914023933"
+    }
+  },
+  "createdAt": {
+    "$date": {
+      "$numberLong": "1670914023935"
+    }
+  },
+  "updatedAt": {
+    "$date": {
+      "$numberLong": "1670914023935"
+    }
+  },
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "6398319e15c90da14c3423b2"
+  },
+  "name": "smartPhone",
+  "description": "url2",
+  "status": true,
+  "attributes": {
+    "color": [
+      "red",
+      "green",
+      "yellow"
+    ],
+    "size": [
+      "x",
+      "l",
+      "m"
+    ],
+    "brand": [
+      "xim",
+      "sam"
+    ],
+    "ram": [
+      "4",
+      "8"
+    ]
+  },
+  "created_at": {
+    "$date": {
+      "$numberLong": "1670918558979"
+    }
+  },
+  "createdAt": {
+    "$date": {
+      "$numberLong": "1670918558983"
+    }
+  },
+  "updatedAt": {
+    "$date": {
+      "$numberLong": "1670918558983"
+    }
+  },
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "639832bc15c90da14c3423b5"
+  },
+  "name": "SmartPhoneHighEnd",
+  "description": "url2",
+  "status": true,
+  "attributes": {
+    "color": [
+      "red",
+      "green",
+      "yellow"
+    ],
+    "display": [
+      "450",
+      "560",
+      "620",
+      "640"
+    ],
+    "brand": [
+      "xim",
+      "sam",
+      "oneplus",
+      "realme",
+      "oppo",
+      "googlepxil"
+    ],
+    "ram": [
+      "4",
+      "8",
+      "12"
+    ],
+    "rom": [
+      "32",
+      "64",
+      "128",
+      "256"
+    ]
+  },
+  "created_at": {
+    "$date": {
+      "$numberLong": "1670918844458"
+    }
+  },
+  "createdAt": {
+    "$date": {
+      "$numberLong": "1670918844458"
+    }
+  },
+  "updatedAt": {
+    "$date": {
+      "$numberLong": "1670918844458"
+    }
+  },
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "6398388015c90da14c3423b8"
+  },
+  "name": "SmartPhoneHighEnd2",
+  "description": "url2",
+  "status": true,
+  "attributes": {
+    "color": [
+      "red",
+      "green",
+      "yellow"
+    ],
+    "display": [
+      "450",
+      "560",
+      "620",
+      "640"
+    ],
+    "brand": [
+      "xim",
+      "sam",
+      "oneplus",
+      "realme",
+      "oppo",
+      "googlepxil"
+    ],
+    "ram": [
+      "4",
+      "8",
+      "12"
+    ],
+    "rom": [
+      "32",
+      "64",
+      "128",
+      "256"
+    ],
+    "version": [
+      "global",
+      "local"
+    ]
+  },
+  "created_at": {
+    "$date": {
+      "$numberLong": "1670920320530"
+    }
+  },
+  "createdAt": {
+    "$date": {
+      "$numberLong": "1670920320530"
+    }
+  },
+  "updatedAt": {
+    "$date": {
+      "$numberLong": "1670920320530"
+    }
+  },
+  "__v": 0
+}]

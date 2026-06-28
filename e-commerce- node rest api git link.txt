@@ -1,0 +1,15 @@
+//nice role and police based auth system 
+https://github.com/Braineanear/EcommerceAPI
+
+https://github.com/vyash5075/E-shop-RestApi-Nodejs
+
+https://github.com/DanielArturoAlejoAlvarez/ecommerce-rest-api-node
+
+https://github.com/agranya99/Product-Management-System
+
+https://github.com/iatenine/inventory-management-system
+
+//for d2c app
+https://github.com/brotherlymite/Jaldi_De/blob/master/backend/models/shopModel.js
+
+https://github.com/topics/multivendor

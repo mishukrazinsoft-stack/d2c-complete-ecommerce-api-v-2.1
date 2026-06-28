@@ -1,0 +1,25 @@
+[{
+  "_id": {
+    "$oid": "6396f2534c24539b57a2ea40"
+  },
+  "inventoryID": {
+    "$oid": "6396f0e6dd1fcd0ad4065945"
+  },
+  "quantity": 20,
+  "created_at": {
+    "$date": {
+      "$numberLong": "1670836819399"
+    }
+  },
+  "createdAt": {
+    "$date": {
+      "$numberLong": "1670836819402"
+    }
+  },
+  "updatedAt": {
+    "$date": {
+      "$numberLong": "1670836819402"
+    }
+  },
+  "__v": 0
+}]
